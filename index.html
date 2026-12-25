@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TravelBuddy — Plan your trip across India</title>
+    <meta name="description" content="Explore India and build a day-by-day travel itinerary around your interests, group, pace and budget.">
+    <meta name="theme-color" content="#103c35">
+    <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+    <link rel="preload" href="images/kerala.jpg" as="image" fetchpriority="high">
+    <link rel="preload" href="assets/fonts/playfair.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/playfair-italic.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/journeys.css">
+</head>
+<body id="top">
+    <a class="skip-link" href="#planner">Skip to trip planner</a>
+    <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <symbol id="i-brand" viewBox="0 0 48 42">
+            <g fill="none" stroke="var(--gold)" stroke-width="2.4" stroke-linecap="round">
+                <path d="M24 2v4M14.5 4.2l1.8 3.6M6.7 10.4l3.1 2.4M2.5 19l3.8.8M33.5 4.2l-1.8 3.6M41.3 10.4l-3.1 2.4M45.5 19l-3.8.8"/>
+                <path fill="var(--gold)" stroke="none" d="M11.5 22a12.5 12.5 0 0 1 25 0c-9-4-16 3-25 0Z"/>
+            </g>
+            <g fill="none" stroke="currentColor" stroke-width="2.9" stroke-linecap="round">
+                <path d="M3 25.5c10-3 12 4 22 1s12-4 20-1M7 32c10-3 10 4 20 1s10-3 14-2M15 38c6 2 11 2 18-1"/>
+            </g>
+        </symbol>
+        <symbol id="i-up" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+        <symbol id="i-forward" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></symbol>
+        <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5.5-8 12-8 12S4 15.5 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+        <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.5 3v4m9-4v4M3 10h18M8 14h2m4 0h2m-8 3.5h2"/></symbol>
+        <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 8V5.5a2 2 0 0 0-2.4-2l-12 2.4A2 2 0 0 0 3 8v10a2.5 2.5 0 0 0 2.5 2.5H19a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2H3"/><path d="M21 12h-4a2.3 2.3 0 0 0 0 4.6h4"/></symbol>
+        <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="7.5" r="3.7"/><path d="M2 20v-1.5a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5V20m0-16a3.6 3.6 0 0 1 0 7m2.4 2.8A4.7 4.7 0 0 1 22 18v2"/></symbol>
+        <symbol id="i-spark" viewBox="0 0 24 24"><path d="M10 3.5C9.2 10 8 11.3 2 12.5c6 1.2 7.2 2.5 8 9 1.2-6.5 2-7.8 8-9-6-1.2-6.8-2.5-8-9ZM19 1v6m-3-3h6m-2 12v4m-2-2h4"/></symbol>
+        <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 6h2c5 0 8 12 13 12h3m-3-3 3 3-3 3M3 18h2c1.7 0 3.2-1.6 4.6-3.7m4.8-4.9C15.8 7.3 17 6 19 6h2m-3-3 3 3-3 3"/></symbol>
+        <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    </svg>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="#top" aria-label="TravelBuddy home"><svg aria-hidden="true" class="icon "><use href="#i-brand"/></svg>TravelBuddy</a>
+            <nav id="mainNav" aria-label="Main navigation">
+                <a href="#top" aria-current="location">Home</a>
+                <a href="#destinations">Destinations</a>
+                <a href="#how-it-works">How it works</a>
+            </nav>
+            <a class="header-cta" href="#planner" data-open-planner>Plan a trip <svg aria-hidden="true" class="icon "><use href="#i-up"/></svg></a>
+            <button type="button" class="menu-toggle" aria-controls="mainNav" aria-expanded="false" aria-label="Open navigation"><span></span><span></span></button>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" aria-labelledby="hero-title" aria-roledescription="carousel">
+            <div class="scenery">
+                <img class="landscape is-current" src="images/kerala.jpg" alt="A traditional houseboat gliding across the palm-lined Kerala backwaters" data-place="Alleppey, Kerala" data-city="Kerala" style="--focus:70%" fetchpriority="high">
+                <img class="landscape" src="images/india-hero.jpg" alt="Hawa Mahal in the golden light of Jaipur" data-place="Jaipur, Rajasthan" data-city="Jaipur" style="--focus:52%" fetchpriority="low" aria-hidden="true">
+                <img class="landscape" src="images/manali.jpg" alt="Snow peaks above the pine forests and meadows of Manali" data-place="Manali, Himachal Pradesh" data-city="Manali" style="--focus:70%" fetchpriority="low" aria-hidden="true">
+                <img class="landscape" src="images/goa.jpg" alt="Fishing boats on a palm-fringed beach in Goa" data-place="Palolem, Goa" data-city="Goa" style="--focus:70%" fetchpriority="low" aria-hidden="true">
+            </div>
+            <div class="container hero-stage">
+                <div class="hero-copy">
+                    <p class="eyebrow"><span></span>Personalized trip planner</p>
+                    <h1 id="hero-title">Discover India,<br><em>your way.</em><svg class="flight" viewBox="0 0 195 86" fill="none" aria-hidden="true">
+                        <path class="flight-path" d="M2 65C41 83 99 65 92 35C88 16 61 31 75 51C88 70 129 58 158 27" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-dasharray="5 7"/>
+                        <g class="paper-plane" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="m153 17 37-13-13 36-8-13-16-10Z" fill="currentColor" fill-opacity=".12"/>
+                            <path d="m169 27 21-23-28 18-1 12 8-7"/>
+                        </g>
+                    </svg></h1>
+                    <p class="hero-lead">Build a day-by-day itinerary around your budget,<br class="wide-only"> interests and travel style.</p>
+                </div>
+                <div class="gallery-controls">
+                    <div class="scene-index" role="group" aria-label="Choose a landscape">
+                        <span id="sceneNumber" aria-hidden="true">01</span>
+                        <button type="button" data-slide="0" aria-label="Show Kerala" aria-pressed="true"></button>
+                        <button type="button" data-slide="1" aria-label="Show Jaipur" aria-pressed="false"></button>
+                        <button type="button" data-slide="2" aria-label="Show Manali" aria-pressed="false"></button>
+                        <button type="button" data-slide="3" aria-label="Show Goa" aria-pressed="false"></button>
+                        <span aria-hidden="true">04</span>
+                    </div>
+                    <div class="scene-switcher">
+                        <button type="button" class="scene-place" title="Plan a trip here"><svg aria-hidden="true" class="icon "><use href="#i-pin"/></svg><span id="scenePlace" aria-live="polite">Alleppey, Kerala</span></button>
+                        <button type="button" class="circle-button" data-step="-1" aria-label="Previous landscape"><svg aria-hidden="true" class="icon "><use href="#i-forward"/></svg></button>
+                        <button type="button" class="circle-button" data-step="1" aria-label="Next landscape"><svg aria-hidden="true" class="icon "><use href="#i-forward"/></svg></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="planner" class="planner-section container" aria-labelledby="planner-heading">
+            <h2 id="planner-heading" class="sr-only">Trip planner</h2>
+            <form id="tripForm" novalidate>
+                <div class="trip-bar">
+                    <div class="trip-field destination-field">
+                        <label for="destination"><svg aria-hidden="true" class="icon "><use href="#i-pin"/></svg><span>Destination</span></label>
+                        <input id="destination" name="destination" type="text" placeholder="Where to?" autocomplete="off" maxlength="100" required aria-describedby="destinationError" aria-controls="suggestions" aria-expanded="false" role="combobox" aria-autocomplete="list">
+                        <div id="suggestions" hidden role="listbox" aria-label="Suggested destinations">
+                            <button class="quick-chip" type="button" aria-selected="false" role="option" tabindex="-1" data-destination="Jaipur" id="city0"><svg aria-hidden="true" class="icon "><use href="#i-pin"/></svg>Jaipur</button>
+                            <button class="quick-chip" type="button" aria-selected="false" role="option" tabindex="-1" data-destination="Goa" id="city1"><svg aria-hidden="true" class="icon "><use href="#i-pin"/></svg>Goa</button>
+                            <button class="quick-chip" type="button" aria-selected="false" role="option" tabindex="-1" data-destination="Kerala" id="city2"><svg aria-hidden="true" class="icon "><use href="#i-pin"/></svg>Kerala</button>
+                            <button class="quick-chip" type="button" aria-selected="false" role="option" tabindex="-1" data-destination="Manali" id="city3"><svg aria-hidden="true" class="icon "><use href="#i-pin"/></svg>Manali</button>
+                            <button class="quick-chip" type="button" aria-selected="false" role="option" tabindex="-1" data-destination="Varanasi" id="city4"><svg aria-hidden="true" class="icon "><use href="#i-pin"/></svg>Varanasi</button>
+                            <button class="quick-chip" type="button" aria-selected="false" role="option" tabindex="-1" data-destination="Udaipur" id="city5"><svg aria-hidden="true" class="icon "><use href="#i-pin"/></svg>Udaipur</button>
+                            <button class="quick-chip" type="button" aria-selected="false" role="option" tabindex="-1" data-destination="Rishikesh" id="city6"><svg aria-hidden="true" class="icon "><use href="#i-pin"/></svg>Rishikesh</button>
+                            <button class="quick-chip" type="button" aria-selected="false" role="option" tabindex="-1" data-destination="Leh" id="city7"><svg aria-hidden="true" class="icon "><use href="#i-pin"/></svg>Leh</button>
+                            <button class="quick-chip" type="button" aria-selected="false" role="option" tabindex="-1" data-destination="Delhi" id="city8"><svg aria-hidden="true" class="icon "><use href="#i-pin"/></svg>Delhi</button>
+                            <button class="quick-chip" type="button" aria-selected="false" role="option" tabindex="-1" data-destination="Mumbai" id="city9"><svg aria-hidden="true" class="icon "><use href="#i-pin"/></svg>Mumbai</button>
+                            <button class="quick-chip" type="button" aria-selected="false" role="option" tabindex="-1" data-destination="Agra" id="city10"><svg aria-hidden="true" class="icon "><use href="#i-pin"/></svg>Agra</button>
+                            <button class="quick-chip" type="button" aria-selected="false" role="option" tabindex="-1" data-destination="Bengaluru" id="city11"><svg aria-hidden="true" class="icon "><use href="#i-pin"/></svg>Bengaluru</button>
+                        </div>
+                        <p id="destinationError" class="field-error" role="alert" hidden></p>
+                    </div>
+                    <div class="trip-field">
+                        <label for="days"><svg aria-hidden="true" class="icon "><use href="#i-calendar"/></svg><span>Duration</span></label>
+                        <input id="days" name="days" type="number" inputmode="numeric" min="1" max="14" step="1" placeholder="Number of days" required aria-describedby="daysError">
+                        <p id="daysError" class="field-error" role="alert" hidden></p>
+                    </div>
+                    <div class="trip-field">
+                        <label for="budget"><svg aria-hidden="true" class="icon "><use href="#i-wallet"/></svg><span>Total budget</span></label>
+                        <input id="budget" name="budget" type="number" inputmode="numeric" min="1" max="100000000" step="1" placeholder="Budget in ₹" required aria-describedby="budgetError">
+                        <p id="budgetError" class="field-error" role="alert" hidden></p>
+                    </div>
+                    <button class="trip-field group-picker" type="button" id="chooseGroup" aria-controls="tripDetails">
+                        <span class="group-label"><svg aria-hidden="true" class="icon "><use href="#i-people"/></svg>Travelers</span>
+                        <span class="group-value"><span id="groupSummary">Who's going?</span><svg aria-hidden="true" class="icon "><use href="#i-down"/></svg></span>
+                    </button>
+                    <button id="startPlanning" type="button" class="btn btn-primary plan-button" aria-controls="tripDetails" aria-expanded="false">
+                        <svg aria-hidden="true" class="icon "><use href="#i-spark"/></svg><span>Plan my trip</span>
+                    </button>
+                </div>
+                <div id="tripDetails" hidden>
+                    <div class="details-heading">
+                        <div>
+                            <h2>Make it <em>yours</em></h2>
+                            <p>Choose a trip of 1–14 days, then tell us how you like to travel.</p>
+                        </div>
+                        <span id="serverStatusBadge" class="status-pill status-neutral" aria-live="polite">Connecting…</span>
+                    </div>
+                    <div class="planner-layout">
+                        <div class="card form-card">
+                        <!-- Form-level Error Alert -->
+                        <div id="formErrorBanner" class="alert alert-error" role="alert" hidden>
+                            <div class="alert-content">
+                                <strong class="alert-title" id="errorBannerTitle">Couldn’t generate your trip</strong>
+                                <p id="errorBannerMessage"></p>
+                            </div>
+                            <button type="button" id="retryBtn" class="btn btn-small btn-outline-danger" hidden>
+                                Try again
+                            </button>
+                        </div>
+                        <!-- Step 1: Group -->
+                        <div class="form-group-block">
+                            <div class="block-heading">
+                                <span class="step-num" aria-hidden="true">1</span>
+                                <h3>Who’s traveling?</h3>
+                            </div>
+
+                            <fieldset class="fieldset-reset" aria-describedby="tripTypeError">
+                                <legend class="sr-only">
+                                    <span class="sr-only">Traveler type</span>
+                                </legend>
+                                <div class="trip-options">
+                                    <label class="option-card" for="solo">
+                                        <input type="radio" id="solo" name="tripType" value="solo" required>
+                                        <span class="option-title">Solo</span>
+                                        <span class="option-sub">1 traveler</span>
+                                    </label>
+
+                                    <label class="option-card" for="partner">
+                                        <input type="radio" id="partner" name="tripType" value="partner">
+                                        <span class="option-title">Partner</span>
+                                        <span class="option-sub">2 travelers</span>
+                                    </label>
+
+                                    <label class="option-card" for="family">
+                                        <input type="radio" id="family" name="tripType" value="family">
+                                        <span class="option-title">Family</span>
+                                        <span class="option-sub">By age group</span>
+                                    </label>
+
+                                    <label class="option-card" for="friends">
+                                        <input type="radio" id="friends" name="tripType" value="friends">
+                                        <span class="option-title">Friends</span>
+                                        <span class="option-sub">Enter count</span>
+                                    </label>
+                                </div>
+                                <p id="tripTypeError" class="field-error" role="alert" hidden></p>
+                            </fieldset>
+
+                            <!-- Traveler count (used for Solo, Partner, Friends) -->
+                            <div id="travelersFieldWrap" class="field">
+                                <label for="travelers">
+                                    Number of travelers <span class="required-mark" aria-hidden="true">*</span>
+                                </label>
+                                <input
+                                    id="travelers"
+                                    name="travelers"
+                                    type="number"
+                                    inputmode="numeric"
+                                    min="1"
+                                    max="20"
+                                    step="1"
+                                    placeholder="Group size"
+                                    aria-describedby="travelersHint travelersError"
+                                >
+                                <p id="travelersHint" class="field-hint">
+                                    Include yourself and up to 19 friends.
+                                </p>
+                                <p id="travelersError" class="field-error" role="alert" hidden></p>
+                            </div>
+
+                            <!-- Family breakdown -->
+                            <div id="familySection" class="family-panel" hidden>
+                                <div class="family-panel-header">
+                                    <h4>Family member breakdown</h4>
+                                    <span class="total-badge">
+                                        Total: <strong id="totalTravelers">0</strong>
+                                    </span>
+                                </div>
+                                <div class="field-grid three-col">
+                                    <div class="field">
+                                        <label for="adults">Adults</label>
+                                        <input
+                                            id="adults"
+                                            name="adults"
+                                            type="number"
+                                            inputmode="numeric"
+                                            min="0"
+                                            max="20"
+                                            step="1"
+                                            value="0"
+                                        >
+                                    </div>
+                                    <div class="field">
+                                        <label for="children">Children</label>
+                                        <input
+                                            id="children"
+                                            name="children"
+                                            type="number"
+                                            inputmode="numeric"
+                                            min="0"
+                                            max="20"
+                                            step="1"
+                                            value="0"
+                                        >
+                                    </div>
+                                    <div class="field">
+                                        <label for="seniors">Seniors</label>
+                                        <input
+                                            id="seniors"
+                                            name="seniors"
+                                            type="number"
+                                            inputmode="numeric"
+                                            min="0"
+                                            max="20"
+                                            step="1"
+                                            value="0"
+                                        >
+                                    </div>
+                                </div>
+                                <p class="field-hint">Include at least 1 traveler (up to 20 total). Helps tailor daily pacing.</p>
+                                <p id="familyError" class="field-error" role="alert" hidden></p>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Preferences (optional) -->
+                        <div class="form-group-block">
+                            <div class="block-heading">
+                                <span class="step-num" aria-hidden="true">2</span>
+                                <h3>Preferences <span class="optional-tag">Optional</span></h3>
+                            </div>
+
+                            <fieldset class="fieldset-reset">
+                                <legend class="fieldset-label">Interests</legend>
+                                <div class="interest-grid">
+                                    <label class="toggle-chip">
+                                        <input type="checkbox" name="interests" value="food">
+                                        <span>Food</span>
+                                    </label>
+                                    <label class="toggle-chip">
+                                        <input type="checkbox" name="interests" value="history">
+                                        <span>History</span>
+                                    </label>
+                                    <label class="toggle-chip">
+                                        <input type="checkbox" name="interests" value="nature">
+                                        <span>Nature</span>
+                                    </label>
+                                    <label class="toggle-chip">
+                                        <input type="checkbox" name="interests" value="adventure">
+                                        <span>Adventure</span>
+                                    </label>
+                                    <label class="toggle-chip">
+                                        <input type="checkbox" name="interests" value="spirituality">
+                                        <span>Spirituality</span>
+                                    </label>
+                                    <label class="toggle-chip">
+                                        <input type="checkbox" name="interests" value="shopping">
+                                        <span>Shopping</span>
+                                    </label>
+                                </div>
+                            </fieldset>
+
+                            <fieldset class="fieldset-reset pace-fieldset">
+                                <legend class="fieldset-label">Preferred pace</legend>
+                                <div class="pace-options">
+                                    <label class="pace-pill">
+                                        <input type="radio" name="pace" value="relaxed">
+                                        <span>Relaxed</span>
+                                    </label>
+                                    <label class="pace-pill">
+                                        <input type="radio" name="pace" value="balanced" checked>
+                                        <span>Balanced</span>
+                                    </label>
+                                    <label class="pace-pill">
+                                        <input type="radio" name="pace" value="packed">
+                                        <span>Packed</span>
+                                    </label>
+                                </div>
+                            </fieldset>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" id="generateBtn" class="btn btn-primary btn-large">
+                                <span id="btnSpinner" class="spinner" aria-hidden="true" hidden></span>
+                                <span id="btnLabel">Generate itinerary</span><svg aria-hidden="true" class="icon "><use href="#i-forward"/></svg>
+                            </button>
+                            <button type="button" id="resetBtn" class="btn btn-secondary">
+                                Clear form
+                            </button>
+                        </div>
+                        <p class="form-disclaimer">
+                            Costs are estimates. Check prices and opening times before you travel.
+                        </p>
+                        </div>
+                    <aside class="card preview-card" aria-label="Live trip summary">
+                        <div class="preview-photo" aria-hidden="true"><img src="images/kerala.jpg" alt="" id="previewPhoto" loading="lazy"></div>
+                        <div class="preview-header">
+                            <h3>Trip preview</h3>
+                            <span id="previewReadiness" class="readiness-badge readiness-pending">Incomplete</span>
+                        </div>
+
+                        <dl class="preview-list">
+                            <div>
+                                <dt>Destination</dt>
+                                <dd id="previewDestination" class="is-empty">Not entered yet</dd>
+                            </div>
+                            <div>
+                                <dt>Budget</dt>
+                                <dd id="previewBudget" class="is-empty">Not entered yet</dd>
+                            </div>
+                            <div>
+                                <dt>Duration</dt>
+                                <dd id="previewDays" class="is-empty">Not entered yet</dd>
+                            </div>
+                            <div>
+                                <dt>Traveler type</dt>
+                                <dd id="previewType" class="is-empty">Not selected</dd>
+                            </div>
+                            <div>
+                                <dt>Travelers</dt>
+                                <dd id="previewTravelers" class="is-empty">Not set</dd>
+                            </div>
+                            <div>
+                                <dt>Pace</dt>
+                                <dd id="previewPace">Balanced</dd>
+                            </div>
+                            <div class="preview-full-row">
+                                <dt>Interests</dt>
+                                <dd id="previewInterests" class="preview-tags is-empty">General sightseeing</dd>
+                            </div>
+                        </dl>
+
+                        <div class="preview-tip">
+                            Your budget covers the whole group. We’ll compare it with the estimated cost for all days.
+                        </div>
+                    </aside>
+                    </div>
+                </div>
+            </form>
+        </section>
+
+        <!-- Loading State -->
+        <section id="loadingSection" class="results-section" aria-live="polite" hidden>
+            <div class="container">
+                <div class="card loading-card">
+                    <div class="loading-header">
+                        <span class="spinner spinner-dark" aria-hidden="true"></span>
+                        <div>
+                            <h3>Building your day-by-day itinerary…</h3>
+                            <p>Choosing stops, arranging your days and estimating costs.</p>
+                        </div>
+                    </div>
+                    <div class="skeleton-grid" aria-hidden="true">
+                        <div class="skeleton-block">
+                            <span class="skeleton-line short"></span>
+                            <span class="skeleton-line"></span>
+                            <span class="skeleton-line"></span>
+                            <span class="skeleton-line medium"></span>
+                        </div>
+                        <div class="skeleton-block">
+                            <span class="skeleton-line short"></span>
+                            <span class="skeleton-line"></span>
+                            <span class="skeleton-line medium"></span>
+                            <span class="skeleton-line"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Section (populated strictly via createElement + textContent) -->
+        <section id="resultSection" class="results-section" aria-labelledby="resultHeading" aria-live="polite" hidden>
+            <div class="container">
+                <article id="resultCard" class="card result-card">
+                    <div class="result-top">
+                        <div class="result-heading-group">
+                            <div class="badge-row">
+                                <span id="modeBadge" class="mode-badge"></span>
+                                <span id="budgetStatusBadge" class="budget-badge"></span>
+                            </div>
+                            <h2 id="resultHeading"></h2>
+                            <p id="resultSummary" class="result-summary"></p>
+                        </div>
+                        <div class="result-actions no-print">
+                            <button type="button" id="editTripBtn" class="btn btn-secondary btn-small">Edit details</button>
+                            <button type="button" id="printPlanBtn" class="btn btn-primary btn-small">Print / Save PDF</button>
+                        </div>
+                    </div>
+
+                    <div id="resultNotice" class="alert alert-info" role="status" hidden>
+                        <p id="resultNoticeText"></p>
+                    </div>
+
+                    <!-- Summary Metrics -->
+                    <div class="metrics-strip">
+                        <div class="metric-box">
+                            <span class="metric-label">Estimated total</span>
+                            <strong id="metricEstimatedTotal" class="metric-value">₹0</strong>
+                            <span class="metric-sub">Rough group estimate</span>
+                        </div>
+                        <div class="metric-box">
+                            <span class="metric-label">Your budget</span>
+                            <strong id="metricTargetBudget" class="metric-value">₹0</strong>
+                            <span id="metricBudgetDelta" class="metric-sub"></span>
+                        </div>
+                        <div class="metric-box">
+                            <span class="metric-label">Trip length</span>
+                            <strong id="metricDays" class="metric-value">0 days</strong>
+                            <span id="metricPace" class="metric-sub"></span>
+                        </div>
+                        <div class="metric-box">
+                            <span class="metric-label">Travelers</span>
+                            <strong id="metricTravelers" class="metric-value">0</strong>
+                            <span id="metricTripType" class="metric-sub"></span>
+                        </div>
+                    </div>
+
+                    <!-- Budget Progress Bar -->
+                    <div class="budget-meter" aria-hidden="true">
+                        <div class="budget-meter-track">
+                            <div id="budgetMeterFill" class="budget-meter-fill"></div>
+                        </div>
+                    </div>
+
+                    <!-- Day-by-Day Plan -->
+                    <div class="itinerary-days-wrap">
+                        <h3 class="sub-heading">Day-by-day plan</h3>
+                        <div id="daysContainer" class="days-grid"></div>
+                    </div>
+
+                    <!-- Planning Notes -->
+                    <div class="notes-card">
+                        <h3 class="sub-heading">Planning notes &amp; estimates</h3>
+                        <ul id="planningNotesList" class="notes-list"></ul>
+                    </div>
+
+                    <p id="providerFooter" class="provider-footer"></p>
+                </article>
+            </div>
+        </section>
+
+        <section id="destinations" class="container destinations" aria-labelledby="destinations-title">
+            <div class="section-heading">
+                <h2 id="destinations-title">Popular <em>destinations</em></h2>
+                <button type="button" class="shuffle-button" id="surprise"><svg aria-hidden="true" class="icon "><use href="#i-shuffle"/></svg>Surprise me</button>
+            </div>
+            <div class="postcards">
+                <button class="postcard" type="button" data-city="Jaipur" aria-label="Plan a trip to Jaipur">
+                    <img src="images/india-hero.jpg" alt="" loading="lazy" style="object-position:52% center">
+                    <span class="postcard-copy"><strong>Jaipur</strong><span>Palaces & pink sandstone</span></span>
+                    <span class="postcard-arrow"><svg aria-hidden="true" class="icon "><use href="#i-up"/></svg></span>
+                </button>
+                <button class="postcard" type="button" data-city="Manali" aria-label="Plan a trip to Manali">
+                    <img src="images/manali.jpg" alt="" loading="lazy" style="object-position:70% center">
+                    <span class="postcard-copy"><strong>Manali</strong><span>Pine forests & peaks</span></span>
+                    <span class="postcard-arrow"><svg aria-hidden="true" class="icon "><use href="#i-up"/></svg></span>
+                </button>
+                <button class="postcard" type="button" data-city="Goa" aria-label="Plan a trip to Goa">
+                    <img src="images/goa.jpg" alt="" loading="lazy" style="object-position:70% center">
+                    <span class="postcard-copy"><strong>Goa</strong><span>Beaches & coastal villages</span></span>
+                    <span class="postcard-arrow"><svg aria-hidden="true" class="icon "><use href="#i-up"/></svg></span>
+                </button>
+                <button class="postcard" type="button" data-city="Kerala" aria-label="Plan a trip to Kerala">
+                    <img src="images/kerala.jpg" alt="" loading="lazy" style="object-position:70% center">
+                    <span class="postcard-copy"><strong>Kerala</strong><span>Backwaters & tea hills</span></span>
+                    <span class="postcard-arrow"><svg aria-hidden="true" class="icon "><use href="#i-up"/></svg></span>
+                </button>
+            </div>
+        </section>
+        <section id="how-it-works" class="info-section" aria-labelledby="how-heading">
+            <div class="container">
+                <h2 id="how-heading">How it <em>works</em></h2>
+                <div class="steps-grid">
+                    <div class="info-card">
+                        <span class="info-num">01</span>
+                        <h3>Choose a destination</h3>
+                        <p>Pick a place in India, set the number of days and enter a budget for your whole group.</p>
+                    </div>
+                    <div class="info-card">
+                        <span class="info-num">02</span>
+                        <h3>Set your pace</h3>
+                        <p>Tell us who’s coming along and what you enjoy, from local food to outdoor adventures.</p>
+                    </div>
+                    <div class="info-card">
+                        <span class="info-num">03</span>
+                        <h3>Get your itinerary</h3>
+                        <p>Explore your plan day by day, compare estimated costs with your budget and save a PDF for the road.</p>
+                    </div>
+                </div>
+                <a href="#planner" data-open-planner class="btn btn-primary">Start planning <svg aria-hidden="true" class="icon "><use href="#i-forward"/></svg></a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <a class="brand" href="#top"><svg aria-hidden="true" class="icon "><use href="#i-brand"/></svg>TravelBuddy</a>
+            <p>Made by Ansh for journeys across India.</p>
+            <a href="#top" class="to-top">Back to top <svg aria-hidden="true" class="icon "><use href="#i-forward"/></svg></a>
+        </div>
+    </footer>
+    <span class="pointer-halo" aria-hidden="true"></span>
+    <script src="js/script.js"></script>
+    <script src="js/journeys.js"></script>
+</body>
+</html>

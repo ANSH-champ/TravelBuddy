@@ -1,0 +1,12 @@
+.env
+.env.*
+**/.env
+**/.env.*
+**/__pycache__/
+.pytest_cache/
+.venv/
+venv/
+backend/tests/
+backend/check_live.py
+trip-form.html
+images/image.jpg
